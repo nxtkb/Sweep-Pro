@@ -120,7 +120,9 @@ workflow applies both the display power patch and Codex USB patch automatically.
 
 The left builds enable NXTKB's sensor-binding extension 0.1. Check out
 `zmk-feature-studio-sensors` at the revision in `config/west.yml`; a compatible
-client is required, and the NXTKB App is not formally released yet.
+client such as the NXTKB App is required.
+
+Use the compatibility map from the build matrix for builds with matching sensor inputs. It maps verified signatures from the published v1.2.0 images. An unmatched configuration keeps its own signature.
 
 When the keyboard manifest owns the west workspace, apply the module's complete
 patch manifest with `west patch -sm zmk-feature-studio-sensors apply`. For the
@@ -177,6 +179,7 @@ Base left half. Studio RPC over USB UART is useful for ZMK Studio remapping:
 west build -s app -p -d build/sweep_left -b nice_nano//zmk \
     -S studio-rpc-usb-uart -S studio-sensors-local -- \
     -DSHIELD="sweep_left sweep_studio_sensors" \
+    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$ZMK_CONFIG_DIR/sensor-storage-compatibility.json" \
     -DZMK_EXTRA_MODULES="$EXTRA_MODULES" \
     -DZMK_CONFIG="$ZMK_CONFIG_DIR"
 ```
@@ -187,6 +190,7 @@ Left half with display. `sweep_left_display_hw` provides the e-ink hardware node
 west build -s app -p -d build/sweep_left_display -b nice_nano//zmk \
     -S studio-rpc-usb-uart -S studio-sensors-local -- \
     -DSHIELD="sweep_left sweep_left_display_hw sweep_display sweep_studio_sensors" \
+    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$ZMK_CONFIG_DIR/sensor-storage-compatibility.json" \
     -DZMK_EXTRA_MODULES="$EXTRA_MODULES" \
     -DZMK_CONFIG="$ZMK_CONFIG_DIR"
 ```
@@ -266,6 +270,7 @@ west build -s app -p -d build/sweep_left_display_codex -b nice_nano//zmk \
     -S nxtkb-codex-micro-ble \
     -S nxtkb-codex-micro-compat-identity -- \
     -DSHIELD="sweep_left sweep_left_display_hw sweep_display sweep_studio_sensors" \
+    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$ZMK_CONFIG_DIR/sensor-storage-compatibility.json" \
     -DZMK_EXTRA_MODULES="$CODEX_EXTRA_MODULES" \
     -DZMK_CONFIG="$ZMK_CONFIG_DIR"
 ```

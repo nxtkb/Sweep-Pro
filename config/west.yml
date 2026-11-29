@@ -24,7 +24,7 @@ manifest:
     import: west.yml
   - name: zmk-feature-studio-sensors
     remote: nxtkb
-    revision: 9393801763278df848a54f1e39936b81c676f915
+    revision: 41974b7c3da7a87c9cbe6f9618e5b3abf683c75d
   - name: zmk-feature-hardware-discovery
     remote: nxtkb
     revision: a380d012f65be012caf1cab774af92011c085a96

@@ -13,7 +13,7 @@ cd "$NXTKB_ROOT/zmkfirmware/zmk"
 
 当前本地编译使用官方 `zmkfirmware/zmk` checkout。Sweep-Pro 的屏幕状态栏已经从旧的 `lynnlee0522/zmk` fork 拆成独立模块 `zmk-vfx-sweep-pro-display`，所以编译带屏幕的左手固件时需要同时加入该 module，并把 `sweep_display` 放进 `SHIELD` 列表。
 
-Sweep-Pro 的 keymap 是所有硬件版本共用的一份 `config/sweep.keymap`。屏幕和触控板作为可选 shield 组合进构建，因此同一个仓库可以产出 4 个半边固件，用户只需要按自己的硬件版本选择对应 UF2。
+Sweep-Pro 的 keymap 是所有硬件版本共用的一份 `config/sweep.keymap`。屏幕和触控板作为可选 shield 组合进构建，因此同一个仓库可以产出配套的左右半固件，用户只需要按自己的硬件版本选择对应 UF2。
 
 ## 依赖
 
@@ -117,7 +117,9 @@ git -C "$NXTKB_ROOT/zmkfirmware/zmk" apply \
 
 ### 实时旋钮绑定
 
-左手构建启用 NXTKB 传感器绑定扩展 0.1，需要兼容客户端；NXTKB App 尚未正式发布。
+左手构建启用 NXTKB 传感器绑定扩展 0.1，需要 NXTKB App 等兼容客户端。
+
+旋钮输入配置与正式构建一致时，使用构建矩阵中的兼容映射。该映射引用已发布的 v1.2.0 镜像签名。配置不匹配时，固件仍用自己的签名。
 请把 `zmk-feature-studio-sensors` 检出到 `config/west.yml` 固定的版本。
 
 如果 west 工作区由键盘 manifest 初始化，使用
@@ -149,7 +151,7 @@ EXTRA_MODULES="$NXTKB_ROOT/Sweep-Pro;$NXTKB_ROOT/zmk-vfx-sweep-pro-display;$NXTK
 ZMK_CONFIG_DIR="$NXTKB_ROOT/Sweep-Pro/config"
 ```
 
-推荐一次性编译 4 个半边固件：
+以下命令覆盖基本左右半。配触控板右半的左半版本见构建矩阵：
 
 | 固件 | Shield 组合 | 用途 |
 | :--- | :--- | :--- |
@@ -173,6 +175,7 @@ ZMK_CONFIG_DIR="$NXTKB_ROOT/Sweep-Pro/config"
 west build -s app -p -d build/sweep_left -b nice_nano//zmk \
     -S studio-rpc-usb-uart -S studio-sensors-local -- \
     -DSHIELD="sweep_left sweep_studio_sensors" \
+    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$ZMK_CONFIG_DIR/sensor-storage-compatibility.json" \
     -DZMK_EXTRA_MODULES="$EXTRA_MODULES" \
     -DZMK_CONFIG="$ZMK_CONFIG_DIR"
 ```
@@ -183,6 +186,7 @@ west build -s app -p -d build/sweep_left -b nice_nano//zmk \
 west build -s app -p -d build/sweep_left_display -b nice_nano//zmk \
     -S studio-rpc-usb-uart -S studio-sensors-local -- \
     -DSHIELD="sweep_left sweep_left_display_hw sweep_display sweep_studio_sensors" \
+    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$ZMK_CONFIG_DIR/sensor-storage-compatibility.json" \
     -DZMK_EXTRA_MODULES="$EXTRA_MODULES" \
     -DZMK_CONFIG="$ZMK_CONFIG_DIR"
 ```
@@ -261,6 +265,7 @@ west build -s app -p -d build/sweep_left_display_codex -b nice_nano//zmk \
     -S nxtkb-codex-micro-ble \
     -S nxtkb-codex-micro-compat-identity -- \
     -DSHIELD="sweep_left sweep_left_display_hw sweep_display sweep_studio_sensors" \
+    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$ZMK_CONFIG_DIR/sensor-storage-compatibility.json" \
     -DZMK_EXTRA_MODULES="$CODEX_EXTRA_MODULES" \
     -DZMK_CONFIG="$ZMK_CONFIG_DIR"
 ```
