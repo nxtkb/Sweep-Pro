@@ -22,3 +22,16 @@ jobs:
         zmk-feature-codex-micro
         zmk-vfx-sweep-pro-display
         zmk-feature-studio-sensors
+
+  verify:
+    name: Verify release firmware
+    if: github.repository == 'nxtkb/Sweep-Pro'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sweep-pro-firmware
+          path: firmware
+      - run: python3 scripts/check-release-firmware.py firmware
