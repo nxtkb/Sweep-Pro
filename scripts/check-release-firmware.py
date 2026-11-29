@@ -32,8 +32,6 @@ def main():
     images = {
         "sweep_left": base,
         "sweep_left_display": display,
-        "sweep_left_trackpad": base,
-        "sweep_left_display_trackpad": display,
         "sweep_right": None,
         "sweep_right_trackpad": None,
         "settings_reset": None,

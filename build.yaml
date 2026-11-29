@@ -12,7 +12,7 @@ include:
   snippet: studio-rpc-usb-uart studio-sensors-local nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
   artifact-name: sweep_left
   cmake-args: >-
-    -DEXTRA_CONF_FILE="$zmk_config/discovery/discovery.conf"
+    -DEXTRA_CONF_FILE="$zmk_config/discovery/central.conf"
     -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$zmk_config/sensor-storage-compatibility.json"
     -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay"
 - board: nice_nano//zmk
@@ -20,31 +20,21 @@ include:
   snippet: studio-rpc-usb-uart studio-sensors-local nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
   artifact-name: sweep_left_display
   cmake-args: >-
-    -DEXTRA_CONF_FILE="$zmk_config/discovery/discovery.conf"
+    -DEXTRA_CONF_FILE="$zmk_config/discovery/central.conf"
     -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$zmk_config/sensor-storage-compatibility.json"
     -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay;$zmk_config/discovery/display.overlay"
 - board: nice_nano//zmk
-  shield: sweep_left sweep_studio_sensors
-  snippet: studio-rpc-usb-uart studio-sensors-local nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
-  artifact-name: sweep_left_trackpad
-  cmake-args: >-
-    -DEXTRA_CONF_FILE="$zmk_config/discovery/discovery.conf"
-    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$zmk_config/sensor-storage-compatibility.json"
-    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay;$zmk_config/discovery/trackpad.overlay"
-- board: nice_nano//zmk
-  shield: sweep_left sweep_left_display_hw sweep_display sweep_studio_sensors
-  snippet: studio-rpc-usb-uart studio-sensors-local nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
-  artifact-name: sweep_left_display_trackpad
-  cmake-args: >-
-    -DEXTRA_CONF_FILE="$zmk_config/discovery/discovery.conf"
-    -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$zmk_config/sensor-storage-compatibility.json"
-    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay;$zmk_config/discovery/display.overlay;$zmk_config/discovery/trackpad.overlay"
-- board: nice_nano//zmk
   shield: sweep_right
   artifact-name: sweep_right
+  cmake-args: >-
+    -DEXTRA_CONF_FILE="$zmk_config/discovery/discovery.conf"
+    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/right.overlay"
 - board: nice_nano//zmk
   shield: sweep_right sweep_right_trackpad
   artifact-name: sweep_right_trackpad
+  cmake-args: >-
+    -DEXTRA_CONF_FILE="$zmk_config/discovery/discovery.conf"
+    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/right.overlay;$zmk_config/discovery/trackpad.overlay"
 - board: nice_nano//zmk
   shield: settings_reset
   artifact-name: settings_reset

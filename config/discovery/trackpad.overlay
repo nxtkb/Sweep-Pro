@@ -6,7 +6,5 @@
         component-id = <4>;
         component-kind = <NXTKB_HW_TRACKPAD>;
         side = <NXTKB_HW_SIDE_RIGHT>;
-        remote;
-        split-source = <0>;
     };
 };
