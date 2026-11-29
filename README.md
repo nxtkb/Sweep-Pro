@@ -32,6 +32,8 @@ Use [ZMK Studio](https://zmk.studio/) for everyday keymap edits. To change firmw
 2. Let [GitHub Actions](https://github.com/nxtkb/Sweep-Pro/actions/workflows/build.yml) build the firmware.
 3. Download the UF2 files and [flash the matching halves](https://nxtkb.com/docs/firmware/how-to-flash-a-firmware/).
 
+Use the [NXTKB Android app](https://nxtkb.com/app/) to edit encoder bindings or customize an e-ink display on supported firmware. Full Consumer HID reports are the default. See the [media-key compatibility notes](https://nxtkb.com/docs/setup/connect/#bluetooth-media-key-compatibility) for host-specific limitations.
+
 For local development, see the [local build guide](docs/en/local-build.md).
 
 ## Repository Layout

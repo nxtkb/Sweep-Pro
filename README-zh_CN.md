@@ -31,6 +31,8 @@
 2. 等待 [GitHub Actions](https://github.com/nxtkb/Sweep-Pro/actions/workflows/build.yml) 构建固件。
 3. 下载 UF2，按[刷写指南](https://nxtkb.com/zh/docs/firmware/how-to-flash-a-firmware/)更新对应半边。
 
+兼容固件可通过 [NXTKB Android App](https://nxtkb.com/zh/app/) 编辑旋钮绑定或自定义墨水屏。默认使用 Full Consumer HID 报告，部分主机的限制见[媒体键兼容性说明](https://nxtkb.com/zh/docs/setup/connect/#蓝牙媒体键兼容性)。
+
 本地开发见[本地编译固件](docs/zh_CN/local-build.md)。
 
 ## 仓库结构
