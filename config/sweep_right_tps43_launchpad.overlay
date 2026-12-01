@@ -1,0 +1,7 @@
+#include <dt-bindings/zmk/keys.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+&tps43_right_gestures {
+	codes = <INPUT_BTN_4 INPUT_BTN_3 INPUT_BTN_6 INPUT_BTN_5 INPUT_BTN_9 INPUT_KEY_F19 INPUT_KEY_F18>;
+	bindings = <&kp LC(UP) &kp LC(DOWN) &kp LC(RIGHT) &kp LC(LEFT) &kp LC(LG(D)) &kp F19 &kp F18>;
+};

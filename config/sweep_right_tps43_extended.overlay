@@ -1,0 +1,5 @@
+&zephyr_udc0 {
+	tps43_zoom_uart: tps43_zoom_uart {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
