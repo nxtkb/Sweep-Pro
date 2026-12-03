@@ -12,17 +12,17 @@ include:
   snippet: studio-rpc-usb-uart studio-sensors-local nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
   artifact-name: sweep_left
   cmake-args: >-
-    -DEXTRA_CONF_FILE="$zmk_config/discovery/central.conf"
+    -DEXTRA_CONF_FILE="$zmk_config/discovery/central.conf;$zmk_config/pointing.conf"
     -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$zmk_config/sensor-storage-compatibility.json"
-    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay"
+    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay;$zmk_config/pointing.overlay"
 - board: nice_nano//zmk
   shield: sweep_left sweep_left_display_hw sweep_display sweep_studio_sensors
   snippet: studio-rpc-usb-uart studio-sensors-local nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
   artifact-name: sweep_left_display
   cmake-args: >-
-    -DEXTRA_CONF_FILE="$zmk_config/discovery/central.conf"
+    -DEXTRA_CONF_FILE="$zmk_config/discovery/central.conf;$zmk_config/pointing.conf"
     -DNXTKB_STUDIO_SENSORS_STORAGE_ALIASES="$zmk_config/sensor-storage-compatibility.json"
-    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay;$zmk_config/discovery/display.overlay"
+    -DEXTRA_DTC_OVERLAY_FILE="$zmk_config/discovery/base.overlay;$zmk_config/discovery/display.overlay;$zmk_config/pointing.overlay"
 - board: nice_nano//zmk
   shield: sweep_right
   artifact-name: sweep_right

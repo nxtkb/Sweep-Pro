@@ -30,6 +30,6 @@ manifest:
     revision: 3f63f86e9a4ee3892093fcca6b340c8fc62740d7
   - name: cirque-input-module
     remote: nxtkb
-    revision: 8af03a4c061580c14ec8745caf0fa2dd3fc7f042
+    revision: 54f6f8c62dc5ecdc3c228224b4b45edd71037852
   self:
     path: config

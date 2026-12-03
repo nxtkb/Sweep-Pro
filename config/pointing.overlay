@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+
+&mmv_input_listener {
+	input-processors = <&mouse_move_gain>;
+};
+
+&msc_input_listener {
+	input-processors = <&mouse_scroll_gain>;
+};
+
+/ {
+	mouse_move_gain: mouse_move_gain {
+		compatible = "nxtkb,input-processor-pointing-gain";
+		#input-processor-cells = <0>;
+	};
+
+	mouse_scroll_gain: mouse_scroll_gain {
+		compatible = "nxtkb,input-processor-pointing-gain";
+		#input-processor-cells = <0>;
+	};
+};
