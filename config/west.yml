@@ -27,7 +27,7 @@ manifest:
     revision: 41974b7c3da7a87c9cbe6f9618e5b3abf683c75d
   - name: zmk-feature-hardware-discovery
     remote: nxtkb
-    revision: 3f63f86e9a4ee3892093fcca6b340c8fc62740d7
+    revision: b64bafe0e67e9d45861bc8958e1a686bbdfbbe47
   - name: cirque-input-module
     remote: nxtkb
     revision: 54f6f8c62dc5ecdc3c228224b4b45edd71037852
