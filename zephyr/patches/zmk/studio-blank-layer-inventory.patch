@@ -1,0 +1,78 @@
+diff --git a/app/include/zmk/keymap.h b/app/include/zmk/keymap.h
+--- a/app/include/zmk/keymap.h
++++ b/app/include/zmk/keymap.h
+@@ -63,4 +63,5 @@
+ 
+ int zmk_keymap_add_layer(void);
++uint32_t zmk_keymap_blank_layer_mask(void);
+ int zmk_keymap_remove_layer(zmk_keymap_layer_index_t index);
+ int zmk_keymap_restore_layer(zmk_keymap_layer_id_t id, zmk_keymap_layer_index_t at_index);
+diff --git a/app/src/keymap.c b/app/src/keymap.c
+--- a/app/src/keymap.c
++++ b/app/src/keymap.c
+@@ -386,4 +386,55 @@
+     return -ENOSPC;
+ }
++
++#if IS_ENABLED(CONFIG_ZMK_STUDIO)
++static bool layer_has_bindings(zmk_keymap_layer_id_t id) {
++    if (zmk_keymap_layer_name(id)[0] != '\0') {
++        return true;
++    }
++    for (int pos = 0; pos < ZMK_KEYMAP_LEN; ++pos) {
++        const struct zmk_behavior_binding *binding = &zmk_keymap[id][pos];
++        if (binding->behavior_dev || binding->param1 || binding->param2) {
++            return true;
++        }
++#if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_LOCAL_IDS_IN_BINDINGS)
++        if (binding->local_id) {
++            return true;
++        }
++#endif
++    }
++#if ZMK_KEYMAP_HAS_SENSORS
++    for (int sensor = 0; sensor < ZMK_KEYMAP_SENSORS_LEN; ++sensor) {
++        struct zmk_behavior_binding binding;
++#if IS_ENABLED(CONFIG_NXTKB_STUDIO_SENSORS)
++        if (zmk_keymap_get_sensor_binding_copy(id, sensor, &binding) < 0) {
++            return true;
++        }
++#else
++        binding = zmk_sensor_keymap[id][sensor];
++#endif
++        if (binding.behavior_dev || binding.param1 || binding.param2) {
++            return true;
++        }
++    }
++#endif
++    return false;
++}
++
++uint32_t zmk_keymap_blank_layer_mask(void) {
++    uint32_t active = 0, blank = 0;
++    for (int index = 0; index < ZMK_KEYMAP_LAYERS_LEN; ++index) {
++        zmk_keymap_layer_id_t id = LAYER_INDEX_TO_ID(index);
++        if (id != ZMK_KEYMAP_LAYER_ID_INVAL) {
++            active |= BIT(id);
++        }
++    }
++    for (zmk_keymap_layer_id_t id = 1; id < ZMK_KEYMAP_LAYERS_LEN; ++id) {
++        if (!(active & BIT(id)) && !layer_has_bindings(id)) {
++            blank |= BIT(id);
++        }
++    }
++    return blank;
++}
++#endif
+ 
+ int zmk_keymap_remove_layer(zmk_keymap_layer_index_t index) {
+diff --git a/app/src/studio/keymap_subsystem.c b/app/src/studio/keymap_subsystem.c
+--- a/app/src/studio/keymap_subsystem.c
++++ b/app/src/studio/keymap_subsystem.c
+@@ -100,4 +100,6 @@
+ static void populate_keymap_extra_props(zmk_keymap_Keymap *keymap) {
+     keymap->max_layer_name_length = CONFIG_ZMK_KEYMAP_LAYER_NAME_MAX_LEN;
++    keymap->has_blank_layer_mask = true;
++    keymap->blank_layer_mask = zmk_keymap_blank_layer_mask();
+ 
+     keymap->available_layers = 0;

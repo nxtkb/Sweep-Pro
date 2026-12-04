@@ -1,0 +1,32 @@
+patches:
+  - path: zmk/initialize-reserved-layer-order.patch
+    sha256sum: bebce8ef7456acaafac69620b5c4540af196234320f88d925c2f4123f3e8ac68
+    module: zmk
+    author: NXTKB
+    email: sky_io@outlook.com
+    date: 2026-12-04
+    upstreamable: true
+    apply-command: git apply
+    comments: |
+      Initialize the saved order of reserved layer slots. A stored order from
+      a smaller keymap only overwrites the existing prefix.
+  - path: zmk/studio-blank-layer-inventory.patch
+    sha256sum: 2392006d382968e26a390d7b395fc88fd1e89f013f527364d95f544eb46bba4a
+    module: zmk
+    author: NXTKB
+    email: sky_io@outlook.com
+    date: 2026-12-04
+    upstreamable: false
+    apply-command: git apply
+    comments: |
+      Report empty inactive layer IDs separately from slots holding existing bindings.
+  - path: zmk-studio-messages/studio-blank-layer-inventory.patch
+    sha256sum: 982816b23a79aecde6909aba6747a233855b476378934041e388d098811fb0f6
+    module: zmk-studio-messages
+    author: NXTKB
+    email: sky_io@outlook.com
+    date: 2026-12-04
+    upstreamable: false
+    apply-command: git apply
+    comments: |
+      Report empty inactive layer IDs separately from slots holding existing bindings.

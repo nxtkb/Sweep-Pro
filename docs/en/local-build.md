@@ -113,6 +113,8 @@ git -C "$NXTKB_ROOT/zmkfirmware/zmk" apply \
 The shared config enables `CONFIG_ZMK_SPLIT_PERIPHERAL_USB_POWER` on both halves.
 Flash matching left and right firmware so the display receives the right half's
 USB power state. The indicator shows USB power presence, not charger status.
+For a local build, apply the layer-management patches listed in this repository’s `zephyr/patches.yml` to ZMK and `zmk-studio-messages`. CI applies these patches automatically.
+
 Patches must be reapplied after updating to a clean ZMK checkout. The release
 workflow applies both the display power patch and Codex USB patch automatically.
 

@@ -112,6 +112,8 @@ git -C "$NXTKB_ROOT/zmkfirmware/zmk" apply \
 共享配置为左右两半都启用 `CONFIG_ZMK_SPLIT_PERIPHERAL_USB_POWER`。
 左右两半需要刷入配套固件，屏幕才能接收到右半的 USB 供电状态。
 该标记表示接入 USB 供电，不代表充电芯片正在充电或电池已充满。
+本地构建需要按本仓库的 `zephyr/patches.yml` 分别给 ZMK 和 `zmk-studio-messages` 应用层管理补丁。CI 会自动应用这些补丁。
+
 更新到干净的 ZMK checkout 后需要重新应用补丁。发布 workflow 会自动应用
 显示模块的供电补丁和 Codex USB 补丁。
 

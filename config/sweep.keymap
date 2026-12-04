@@ -296,5 +296,7 @@
 			sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp C_BRI_DEC C_BRI_UP>;
 		};
 #endif
+		studio_extra_1 { status = "reserved"; };
+		studio_extra_2 { status = "reserved"; };
 	};
 };
