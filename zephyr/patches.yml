@@ -11,7 +11,7 @@ patches:
       Initialize the saved order of reserved layer slots. A stored order from
       a smaller keymap only overwrites the existing prefix.
   - path: zmk/studio-blank-layer-inventory.patch
-    sha256sum: 2392006d382968e26a390d7b395fc88fd1e89f013f527364d95f544eb46bba4a
+    sha256sum: 4b908276048447c47a8439caf9640ccf5934d670a640343ea47ed65ac7785dba
     module: zmk
     author: NXTKB
     email: sky_io@outlook.com
@@ -21,7 +21,7 @@ patches:
     comments: |
       Report empty inactive layer IDs separately from slots holding existing bindings.
   - path: zmk-studio-messages/studio-blank-layer-inventory.patch
-    sha256sum: 982816b23a79aecde6909aba6747a233855b476378934041e388d098811fb0f6
+    sha256sum: f71d01cdbcce14c1174d330703318397dbfc684e6e149625eba66ea6cf14fb11
     module: zmk-studio-messages
     author: NXTKB
     email: sky_io@outlook.com
@@ -30,3 +30,14 @@ patches:
     apply-command: git apply
     comments: |
       Report empty inactive layer IDs separately from slots holding existing bindings.
+  - path: zmk/restore-stock-layer-names.patch
+    sha256sum: c7885c8567606768fd0578b2f49839f6c4df4aa3417d789f25f095f40cf79b2d
+    module: zmk
+    author: NXTKB
+    email: sky_io@outlook.com
+    date: 2026-12-05
+    upstreamable: true
+    apply-command: git apply
+    comments: |
+      Restore default layer names before reading saved names on discard.
+      This also restores the default names after a keymap reset.

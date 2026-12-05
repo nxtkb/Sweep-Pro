@@ -69,10 +69,11 @@ diff --git a/app/src/keymap.c b/app/src/keymap.c
 diff --git a/app/src/studio/keymap_subsystem.c b/app/src/studio/keymap_subsystem.c
 --- a/app/src/studio/keymap_subsystem.c
 +++ b/app/src/studio/keymap_subsystem.c
-@@ -100,4 +100,6 @@
+@@ -100,4 +100,7 @@
  static void populate_keymap_extra_props(zmk_keymap_Keymap *keymap) {
      keymap->max_layer_name_length = CONFIG_ZMK_KEYMAP_LAYER_NAME_MAX_LEN;
 +    keymap->has_blank_layer_mask = true;
 +    keymap->blank_layer_mask = zmk_keymap_blank_layer_mask();
++    keymap->supports_layer_name_rollback = true;
  
      keymap->available_layers = 0;

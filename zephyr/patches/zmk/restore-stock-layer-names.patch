@@ -1,0 +1,21 @@
+diff --git a/app/src/keymap.c b/app/src/keymap.c
+--- a/app/src/keymap.c
++++ b/app/src/keymap.c
+@@ -83,6 +83,9 @@
+ #if IS_ENABLED(CONFIG_ZMK_KEYMAP_SETTINGS_STORAGE)
+ 
+ KEYMAP_VAR(zmk_stock_keymap, const, 0)
++
++static const char zmk_stock_layer_names[ZMK_KEYMAP_LAYERS_LEN][CONFIG_ZMK_KEYMAP_LAYER_NAME_MAX_LEN] = {
++    ZMK_KEYMAP_LAYERS_FOREACH_SEP(LAYER_NAME, (, ))};
+ 
+ static char zmk_keymap_layer_names[ZMK_KEYMAP_LAYERS_LEN][CONFIG_ZMK_KEYMAP_LAYER_NAME_MAX_LEN] = {
+     ZMK_KEYMAP_LAYERS_FOREACH_SEP(LAYER_NAME, (, ))};
+@@ -688,6 +691,7 @@
+ #endif
+ 
+ static void reload_from_stock_keymap(void) {
++    memcpy(zmk_keymap_layer_names, zmk_stock_layer_names, sizeof(zmk_keymap_layer_names));
+     for (int l = 0; l < ZMK_KEYMAP_LAYERS_LEN; l++) {
+         for (int k = 0; k < ZMK_KEYMAP_LEN; k++) {
+             zmk_keymap[l][k] = zmk_stock_keymap[l][k];
