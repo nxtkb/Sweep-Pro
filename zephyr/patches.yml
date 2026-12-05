@@ -31,7 +31,7 @@ patches:
     comments: |
       Report empty inactive layer IDs separately from slots holding existing bindings.
   - path: zmk/restore-stock-layer-names.patch
-    sha256sum: c071d2f08407014d4337d802ebedb7913d5d732e9a0d461c9f54242513217cf6
+    sha256sum: 5d690be153517b9ef9fc982cbc5f0f10c1e0a3c04f07821d38db3110d0ffaa8a
     module: zmk
     author: NXTKB
     email: sky_io@outlook.com

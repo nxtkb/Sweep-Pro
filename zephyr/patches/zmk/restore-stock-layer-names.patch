@@ -28,3 +28,11 @@ diff --git a/app/src/keymap.c b/app/src/keymap.c
      for (int l = 0; l < ZMK_KEYMAP_LAYERS_LEN; l++) {
          for (int k = 0; k < ZMK_KEYMAP_LEN; k++) {
              zmk_keymap[l][k] = zmk_stock_keymap[l][k];
+@@ -768,6 +772,7 @@
+         }
+     }
+
++    changed_layer_names = 0;
+     load_stock_keymap_layer_ordering();
+
+     reload_from_stock_keymap();
