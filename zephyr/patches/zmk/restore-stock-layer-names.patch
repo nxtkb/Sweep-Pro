@@ -11,6 +11,15 @@ diff --git a/app/src/keymap.c b/app/src/keymap.c
  
  static char zmk_keymap_layer_names[ZMK_KEYMAP_LAYERS_LEN][CONFIG_ZMK_KEYMAP_LAYER_NAME_MAX_LEN] = {
      ZMK_KEYMAP_LAYERS_FOREACH_SEP(LAYER_NAME, (, ))};
+@@ -570,7 +573,7 @@
+ #endif // IS_ENABLED(CONFIG_ZMK_KEYMAP_LAYER_REORDERING)
+     }
+ 
+-    return 0;
++    return changed_layer_names != 0;
+ }
+ 
+ #define LAYER_ORDER_SETTINGS_KEY "keymap/layer_order"
 @@ -688,6 +691,7 @@
  #endif
  

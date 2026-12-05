@@ -31,7 +31,7 @@ patches:
     comments: |
       Report empty inactive layer IDs separately from slots holding existing bindings.
   - path: zmk/restore-stock-layer-names.patch
-    sha256sum: c7885c8567606768fd0578b2f49839f6c4df4aa3417d789f25f095f40cf79b2d
+    sha256sum: c071d2f08407014d4337d802ebedb7913d5d732e9a0d461c9f54242513217cf6
     module: zmk
     author: NXTKB
     email: sky_io@outlook.com
@@ -40,4 +40,5 @@ patches:
     apply-command: git apply
     comments: |
       Restore default layer names before reading saved names on discard.
-      This also restores the default names after a keymap reset.
+      Restore default names after a keymap reset and include unsaved renames
+      in the Studio save state.
