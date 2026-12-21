@@ -16,12 +16,36 @@ include:
   snippet: studio-rpc-usb-uart nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
   artifact-name: sweep_left_display
 - board: nice_nano//zmk
+  shield: sweep_left sweep_left_display_hw sweep_display
+  snippet: studio-rpc-usb-uart nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
+  cmake-args: >-
+    -DEXTRA_DTC_OVERLAY_FILE="${zmk_config}/sweep_left_u3_display.overlay"
+  artifact-name: sweep_left_u3_display
+- board: nice_nano//zmk
   shield: sweep_left sweep_left_tps65
   snippet: studio-rpc-usb-uart
   artifact-name: sweep_left_tps65
 - board: nice_nano//zmk
   shield: sweep_right
   artifact-name: sweep_right
+- board: nice_nano//zmk
+  shield: sweep_left
+  snippet: studio-rpc-usb-uart nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
+  cmake-args: >-
+    -DEXTRA_DTC_OVERLAY_FILE="${zmk_config}/sweep_left_tps43_central.overlay"
+  artifact-name: sweep_left_tps43_central
+- board: nice_nano//zmk
+  shield: sweep_left sweep_left_display_hw sweep_display
+  snippet: studio-rpc-usb-uart nxtkb-codex-micro-usb nxtkb-codex-micro-ble nxtkb-codex-micro-compat-identity
+  cmake-args: >-
+    -DEXTRA_DTC_OVERLAY_FILE="${zmk_config}/sweep_left_tps43_central.overlay"
+  artifact-name: sweep_left_display_tps43_central
+- board: nice_nano//zmk
+  shield: sweep_right
+  cmake-args: >-
+    -DEXTRA_CONF_FILE="${zmk_config}/sweep_right_tps43_peripheral.conf"
+    -DEXTRA_DTC_OVERLAY_FILE="${zmk_config}/sweep_right_tps43_peripheral.overlay"
+  artifact-name: sweep_right_tps43_peripheral
 - board: nice_nano//zmk
   shield: sweep_right
   snippet: studio-rpc-usb-uart zmk-usb-logging

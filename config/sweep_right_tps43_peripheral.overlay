@@ -1,0 +1,12 @@
+#include "sweep_right_tps43_gestures.overlay"
+
+&tps65_listener {
+	status = "disabled";
+	device = <&tps65_split>;
+	/delete-property/ input-processors;
+};
+
+&tps65_split {
+	status = "okay";
+	device = <&tps65_test>;
+};

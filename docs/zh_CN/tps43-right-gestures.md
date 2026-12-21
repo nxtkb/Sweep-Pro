@@ -1,5 +1,7 @@
 # TPS43 右手手势固件
 
+要用左手主机和 TPS43 右手副机，请看 [TPS43 分体固件](tps43-split.md)。本页仍针对右手独立测试版。
+
 云端构建目标：`sweep_right_tps43_gestures.uf2`。适用于新右手 PCB、nice!nano v2 / nRF52840、TPS43；这是右手独立主控测试版，不等待左手配对。不要把它当作普通右手从机使用。
 
 `sweep_right.uf2` 仍为原有普通右手从机，角色没有更改。旧左手 TPS 构建也保留。

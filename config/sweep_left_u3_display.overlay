@@ -1,0 +1,9 @@
+/* sweep-pro-left, U3 8-pin FFC. U1 pad 5 (D2) is DC, pad 6 (D3) is CS.
+ * Keep this override specific to the left board with the U3 connector. */
+&spi0 {
+	cs-gpios = <&pro_micro 3 GPIO_ACTIVE_LOW>;
+};
+
+&{/mipi_dbi} {
+	dc-gpios = <&pro_micro 2 GPIO_ACTIVE_HIGH>;
+};

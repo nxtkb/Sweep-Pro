@@ -76,17 +76,3 @@
 	device = <&tps65_test>;
 	input-processors = <&tps43_right_gestures>;
 };
-
-&soft_off_gpio_key {
-	status = "disabled";
-};
-
-&wakeup_scan {
-	status = "disabled";
-};
-
-/ {
-	soft_off_wakers {
-		status = "disabled";
-	};
-};

@@ -1,0 +1,17 @@
+#include <dt-bindings/zmk/keys.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	tps43_split_gestures: tps43_split_gestures {
+		compatible = "zmk,input-processor-behaviors";
+		#input-processor-cells = <0>;
+		codes = <INPUT_BTN_4 INPUT_BTN_3 INPUT_BTN_6 INPUT_BTN_5 INPUT_BTN_9 INPUT_KEY_F19>;
+		bindings = <&kp LC(UP) &kp LC(DOWN) &kp LC(RIGHT) &kp LC(LEFT) &kp LC(LG(D)) &kp F19>;
+	};
+};
+
+&tps65_listener {
+	status = "okay";
+	device = <&tps65_split>;
+	input-processors = <&tps43_split_gestures>;
+};
